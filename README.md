@@ -2,7 +2,6 @@
 
 A zero-dependency, zero-egress **Chainguard Check** that catches pull requests (human or AI agent) that quietly weaken your CI guardrails, escalate CI/CD privileges, or smuggle invisible Unicode instructions into code and agent rule files.
 
-> **Track:** Track 03 — The King (*Secure Your Project with Checks*)  
 > **Runtime:** Python 3 stdlib only + `git` · **Network egress:** None (default-deny) · **API keys:** None
 
 ---
@@ -153,7 +152,7 @@ chainctl checks validate .
 chainctl checks explain
 chainctl checks egress
 
-# 4. Run your live "Best Save" PR
+# 4. Verify on a live pull request
 #    Push demo/malicious-pr -> confirm castle FAILS in microVM
 #    Push demo/fixed-pr     -> confirm castle PASSES in microVM
 ```
@@ -183,6 +182,6 @@ python3 -m unittest discover -s tests -v
 
 ## Known Limitations
 
-- The built-in YAML parser is intentionally stdlib-only and targets standard indentation-based `.chainguard/ci.yaml` and GitHub Actions workflow structures. Unusual YAML features (anchors/aliases, multi-document `---` streams, flow mappings) are not expanded.
+- The built-in YAML parser is intentionally stdlib-only and targets standard `.chainguard/ci.yaml` and GitHub Actions workflow structures (including inline lists and flow-style `network: { ... }` mappings). Unusual YAML features (anchors/aliases, multi-document `---` streams) are not expanded.
 - `CG-002c` detects single-line `curl`/`wget ... | <interpreter>` pipelines; multi-line shell pipelines split across backslash continuations are not joined yet.
 - `castle` intentionally does **not** perform secret scanning, CVE scanning, or full-repo SAST — pair it with `gitleaks`, `osv-scanner`, or `zizmor` for those layers.
