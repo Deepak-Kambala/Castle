@@ -1,0 +1,9 @@
+version: 1
+environment:
+  packages:
+    - git
+    - python-3.13
+checks:
+  castle:
+    cmd: python3 .chainguard/checks/castle.py
+    trigger: [presubmit]
